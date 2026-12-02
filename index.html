@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles/style.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
   <script src="js/load-data.js" defer></script>
+  <script src="js/tooltip.js" defer></script>
   <script src="js/D3.js" defer></script>
   <script src="js/load-chart.js" defer></script>
 </head>
@@ -42,6 +43,34 @@
     </section>
 
     <section class="dashboard" id="data" aria-label="Statistics dashboard">
+      <section class="panel filter-panel" aria-labelledby="filter-heading">
+        <div class="filter-intro">
+          <p class="eyebrow">Filters</p>
+          <h2 id="filter-heading">Explore the data</h2>
+          <p id="filter-summary" class="filter-summary" role="status" aria-live="polite">Loading data…</p>
+        </div>
+        <div class="filter-controls">
+          <div class="filter-group" role="group" aria-labelledby="sex-filter-label">
+            <span id="sex-filter-label" class="filter-label">Sex</span>
+            <div class="filter-buttons">
+              <button type="button" class="filter-button is-active" data-filter="sex" data-value="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-button" data-filter="sex" data-value="Male" aria-pressed="false">Male</button>
+              <button type="button" class="filter-button" data-filter="sex" data-value="Female" aria-pressed="false">Female</button>
+            </div>
+          </div>
+          <div class="filter-group" role="group" aria-labelledby="area-filter-label">
+            <span id="area-filter-label" class="filter-label">Remoteness</span>
+            <div class="filter-buttons">
+              <button type="button" class="filter-button is-active" data-filter="area" data-value="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-button" data-filter="area" data-value="Major Cities" aria-pressed="false">Major Cities</button>
+              <button type="button" class="filter-button" data-filter="area" data-value="Regional" aria-pressed="false">Regional</button>
+              <button type="button" class="filter-button" data-filter="area" data-value="Remote" aria-pressed="false">Remote</button>
+            </div>
+          </div>
+          <button type="button" id="filter-reset" class="filter-reset" hidden>Reset filters</button>
+        </div>
+      </section>
+
       <article class="panel main-chart">
         <div class="panel-heading">
           <div>
@@ -68,7 +97,7 @@
               <h2>About the Chart</h2>
             </div>
           </div>
-          <p>The line shows annual hospitalisations classified as traffic injuries. The supplied data has no population denominator, so these figures are counts rather than rates per 100,000 people.</p>
+          <p>The line shows annual hospitalisations classified as traffic injuries. Hover over the chart to see each year's total and the change from the year before. Use the filters above to compare by sex or remoteness. The supplied data has no population denominator, so these figures are counts rather than rates per 100,000 people.</p>
         </section>
       </aside>
 
@@ -121,7 +150,7 @@
           <ul id="state-territory-legend" class="map-legend" aria-label="Hospitalisations by state and territory"></ul>
         </div>
         <p id="state-territory-chart-status" class="chart-status" role="status" aria-live="polite">Loading map data…</p>
-        <p class="chart-note">Source: State and territory hospitalisation injury publication (2023), Totals sheet. Sum of 2011–2021 half-year counts; not population-adjusted rates.</p>
+        <p class="chart-note">Source: State and territory hospitalisation injury publication (2023), Totals sheet. Sum of 2011–2021 half-year counts; not population-adjusted rates. This map uses a separate dataset and is not affected by the filters.</p>
       </article>
 
       <aside class="dashboard-side" aria-label="State and territory chart notes">
@@ -147,7 +176,7 @@
         <div class="chart-wrap">
           <svg id="remoteness-chart" class="remoteness-chart" role="img" aria-labelledby="remoteness-title remoteness-desc">
             <title id="remoteness-title">Traffic hospitalisations by remoteness</title>
-            <desc id="remoteness-desc">Horizontal bar chart of traffic hospitalisation counts by remoteness classification from 2011 to 2021, excluding records with missing remoteness.</desc>
+            <desc id="remoteness-desc">Horizontal bar chart of traffic hospitalisation counts by remoteness classification from 2011 to 2021, excluding records with missing remoteness. Selecting a bar filters the other charts to that area.</desc>
           </svg>
         </div>
         <p id="remoteness-chart-status" class="chart-status" role="status" aria-live="polite">Loading chart data…</p>
